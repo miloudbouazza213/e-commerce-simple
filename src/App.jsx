@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router";
 import Accueil from "./pages/Accueil";
-import Navbar from "./components/navbar";
+import Navbar from "./components/Navbar";
 import Produits from "./pages/Produits";
 import DetailsProduit from "./pages/DetailsProduit";
 

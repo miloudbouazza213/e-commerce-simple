@@ -3,7 +3,7 @@ import { Link } from "react-router";
 function Navbar() {
   return (
     <div className="flex justify-between items-center p-4 bg-blue-800 text-white">
-        <p className="text-3xl">Exemple E-commerce</p>
+        <p className="basis-1/4 text-l md:text-3xl mr-2">Exemple E-commerce</p>
     
     <nav className="basis-1/2 flex gap-4 justify-start items-center">
 

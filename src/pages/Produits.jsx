@@ -1,24 +1,27 @@
-import { useEffect, useState } from "react";
-import { getProduits } from "../services/api";
+import { useSearchParams } from "react-router";
+import { useQuery } from "@tanstack/react-query";
+import { getProduits, getProduitsParFiltre } from "../services/api";
 import CarteProduit from "../components/CarteProduit";
 
 function Produits() {
-  const [produits, setProduits] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // Récupérer les paramètres de recherche pour les filtres
+  const [searchParams] = useSearchParams();
 
+  // Récupérer tous les produits depuis l'API
+  const filtres = {
+    categoryId: searchParams.get("categoryId"),
 
-  //recuperer tt les produits depuis l'API
-  useEffect(() => {
-    async function fetchData() {
-      const data = await getProduits();
-      setProduits(data);
-      setLoading(false);
-    }
+  };
 
-    fetchData();
-  }, []);
+  const { data: produits, isLoading } = useQuery({
+    queryKey: ["produits", filtres],
+    queryFn: () =>
+      filtres.categoryId
+        ? getProduitsParFiltre(filtres)
+        : getProduits(),
+  });
 
-  if (loading) return <p>Loading...</p>;
+  if (isLoading) return <p>Chargement...</p>;
 
   return (
     <div className="flex flex-col justify-center items-center md:w-6xl m-auto h-full p-2 md:p-4">
@@ -32,7 +35,7 @@ function Produits() {
         />
       </div>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-2 ">
-        {produits.map((produit) => (
+        {produits?.map((produit) => (
           <CarteProduit key={produit.id} produit={produit} />
         ))}
       </div>

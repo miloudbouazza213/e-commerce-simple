@@ -32,3 +32,39 @@ export async function getCategories() {
   const res = await fetch(`${API_URL}/categories`);
   return res.json();
 }
+
+//connecter un utilisateur , retoourne un token si 'lutilisateur est connecté
+export async function loginUser(email, password) {
+  const res = await fetch(`${API_URL}/auth/login`, {  
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ email, password })
+  });
+  return res.json();
+}
+
+//recuperer les information de l'utilisateur connecté
+export async function getuserProfile(token) {
+  const res = await fetch(`${API_URL}/auth/profile`, {
+    method: "GET",
+    headers: {
+      "Authorization": `Bearer ${token}`
+    }
+  });
+  return res.json();
+}
+
+//creer utilisateur
+export async function createrUser(name,email,password){
+  const res = await fetch(`${API_URL}/users`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    //avatar par défaut pour l'utilisateur car l'api que j'utilise demande un avatar pour créer un utilisateur
+    body: JSON.stringify({ name, email, password, avatar:"https://i.pravatar.cc/300" })
+  });
+  return res.json();
+}

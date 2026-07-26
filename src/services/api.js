@@ -16,15 +16,27 @@ export async function getProduit(id) {
 // produit par filtre
 export async function getProduitsParFiltre(filtres) {
   const params = new URLSearchParams();
+  console.log("Filtres reçus dans getProduitsParFiltre:", filtres);
 
   if (filtres.categoryId) {
     params.append("categoryId", filtres.categoryId);
   }
-
+  if (filtres.title?.trim()) {
+    params.append("title", filtres.title.trim());
+  }
+  if (filtres.priceMin !== null && filtres.priceMin !== undefined) {
+    params.append("price_min", filtres.priceMin);
+  }
+  if (filtres.priceMax !== null && filtres.priceMax !== undefined) {
+    params.append("price_max", filtres.priceMax);
+  }
   const url = `${API_URL}/products/?${params.toString()}`;
-
+console.log("URL construite pour la requête:", url);
   const res = await fetch(url);
-  return res.json();
+  if (!res.ok) {
+    throw new Error("Erreur lors de la récupération des produits");
+  }
+  return await res.json();
 }
 
 //categories

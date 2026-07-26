@@ -1,6 +1,10 @@
 import { Link } from "react-router";
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
 
 function CarteProduit({ produit }) {
+  const { addToCart } = useContext(CartContext);
+
   return (
     <div className="flex flex-col justify-between border border-gray-500/20 rounded-md bg-white w-full h-full md:m-2
     hover:scale-105 transition 
@@ -27,7 +31,7 @@ function CarteProduit({ produit }) {
           ${produit.price}
         </p>
         <div className="text-indigo-500">
-          <button className="cursor-pointer p-1 md:p-2 flex items-center justify-center gap-1 bg-indigo-100 border border-indigo-300 rounded text-indigo-600 font-medium" onClick={() => setCount(1)} >
+          <button className="cursor-pointer p-1 md:p-2 flex items-center justify-center gap-1 bg-indigo-100 border border-indigo-300 rounded text-indigo-600 font-medium" onClick={() => addToCart(produit)} >
             Ajouter
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M.583.583h2.333l1.564 7.81a1.17 1.17 0 0 0 1.166.94h5.67a1.17 1.17 0 0 0 1.167-.94l.933-4.893H3.5m2.333 8.75a.583.583 0 1 1-1.167 0 .583.583 0 0 1 1.167 0m6.417 0a.583.583 0 1 1-1.167 0 .583.583 0 0 1 1.167 0" stroke="#615fff" strokeLinecap="round" strokeLinejoin="round" />
